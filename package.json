@@ -1,0 +1,47 @@
+{
+  "name": "tweak-chatgpt-app",
+  "version": "1.0.0",
+  "description": "Tweak English Learning - ChatGPT App (MCP + React Widgets)",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "build:widget": "vite build --config vite.config.ts",
+    "build:widgets": "rm -rf assets && WIDGET=quiz-widget npm run build:widget && WIDGET=grammar-widget npm run build:widget && WIDGET=stats-widget npm run build:widget",
+    "build": "npm run build:widgets && tsc --project tsconfig.server.json",
+    "start": "node dist/server.js",
+    "serve:widgets": "serve -s assets -p 4444 --cors"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wheel-Company/tweak-chatgpt-app.git"
+  },
+  "keywords": [
+    "chatgpt",
+    "mcp",
+    "english-learning",
+    "tweak"
+  ],
+  "author": "Wheel-Company",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.1",
+    "@modelcontextprotocol/sdk": "^1.20.2",
+    "@openai/apps-sdk-ui": "^0.2.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.5.2",
+    "serve": "^14.2.4",
+    "tailwindcss": "^4.1.11",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.1",
+    "vite-plugin-singlefile": "^2.3.2"
+  }
+}
